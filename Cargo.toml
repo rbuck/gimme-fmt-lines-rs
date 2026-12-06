@@ -1,0 +1,16 @@
+[package]
+name = "gimmelines"
+version = "0.1.0"
+edition = "2024"
+authors = ["Robert Buck"]
+description = "Insert missing blank lines between Rust functions without rewriting source code"
+license = "MIT"
+repository = "https://github.com/rbuck/gimme-fmt-lines-rs"
+readme = "README.md"
+keywords = ["rust", "formatter", "rustfmt", "whitespace", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+include = ["src/**", "tests/**", "Cargo.toml", "Cargo.lock", "README.md", "CONTRIBUTING.md", "LICENSE"]
+
+[dependencies]
+tree-sitter = "0.27"
+tree-sitter-rust = "0.24"
