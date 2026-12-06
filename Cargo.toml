@@ -1,9 +1,9 @@
 [package]
 name = "gimmelines"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 authors = ["Robert Buck"]
-description = "Insert missing blank lines between Rust functions without rewriting source code"
+description = "Insert missing blank lines between selected Rust declarations without rewriting source code"
 license = "MIT"
 repository = "https://github.com/rbuck/gimme-fmt-lines-rs"
 readme = "README.md"

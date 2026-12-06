@@ -35,6 +35,48 @@ cargo run --locked -- --check src tests
 cargo install --locked --path .
 ```
 
+## Install on macOS
+
+Installation requires a stable Rust toolchain and the Xcode Command
+Line Tools. Tree-sitter requires a C compiler.
+
+If the Xcode Command Line Tools are not installed:
+
+```sh
+xcode-select --install
+```
+
+Install from the repository root:
+
+```sh
+cargo install --locked --path .
+```
+
+Reinstall after making local changes:
+
+```sh
+cargo install --locked --path . --force
+```
+
+Cargo builds an optimized release binary and installs it into
+`~/.cargo/bin/` by default.
+
+Verify the installation:
+
+```sh
+command -v gimmelines
+gimmelines --version
+gimmelines --help
+```
+
+Ensure `~/.cargo/bin` is included in your PATH.
+
+## Uninstall
+
+```sh
+cargo uninstall gimmelines
+```
+
 ## Pre-commit verification
 
 ```sh

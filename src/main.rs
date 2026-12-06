@@ -35,7 +35,12 @@ fn run() -> Result<bool, Box<dyn std::error::Error>> {
         } else if options && arg == "--check" {
             check = true;
         } else if options && (arg == "--help" || arg == "-h") {
-            println!("Usage: gimmelines [--check] [PATH ...]\nDefaults to the current directory.");
+            println!(
+                "Usage: gimmelines [--check] [PATH ...]\n       gimmelines --version | -V\nDefaults to the current directory."
+            );
+            return Ok(false);
+        } else if options && (arg == "--version" || arg == "-V") {
+            println!("gimmelines {}", env!("CARGO_PKG_VERSION"));
             return Ok(false);
         } else if options && arg.to_string_lossy().starts_with('-') {
             return Err(format!("Unknown option: {}", arg.to_string_lossy()).into());

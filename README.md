@@ -1,7 +1,7 @@
 # gimmelines
 
 Gimme lines between functions. A supplemental Rust formatter that inserts
-missing blank lines between consecutive function declarations without rewriting
+missing blank lines between selected adjacent Rust declarations without rewriting
 source code.
 
 Rustfmt preserves a blank line between functions but does not normally insert
@@ -69,9 +69,11 @@ Use `--help` for command-line usage.
 
 - Insert missing newlines between consecutive free functions, methods, trait
   function signatures and nested functions.
+- Insert missing blank lines for `fn`, `struct`, `enum` or `impl` followed by
+  `impl`, and for `impl` or `enum` followed by `enum`, within the same scope.
 - Preserve existing source bytes, including existing blank lines.
-- Keep standalone comments and attributes with the following function, and
-  same-line trailing comments with the preceding function.
+- Keep standalone comments and attributes with the following declaration, and
+  same-line trailing comments with the preceding declaration.
 - Preserve LF and CRLF line endings in normally consistent files.
 - Do not reorder declarations, rewrite expressions or expand macros.
 - Reject source containing Tree-sitter parse errors before writing any files.
